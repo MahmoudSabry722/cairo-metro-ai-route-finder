@@ -195,26 +195,6 @@ def render_timeline(path):
             html += f'<div class="timeline-step"><div class="timeline-dot" style="background-color: {color};"></div><span><strong>{station}</strong></span><span class="line-tag" style="background-color: {color};">{line}</span></div>'
     html += "</div>"
     return html
-    html = '<div class="timeline-container">'
-    for i, (station, line) in enumerate(path):
-        color = LINE_COLORS.get(line, "#8B949E")
-        if i > 0 and path[i - 1][1] != line:
-            html += f"""
-            <div class="transfer-alert">
-                تبديل خط: الانتقال إلى {line} من محطة {station} (+5 دقائق)
-            </div>
-            """
-        else:
-            html += f"""
-            <div class="timeline-step">
-                <div class="timeline-dot" style="background-color: {color};"></div>
-                <span><strong>{station}</strong></span>
-                <span class="line-tag" style="background-color: {color};">{line}</span>
-            </div>
-            """
-    html += "</div>"
-    return html
-
 
 def render_algo_card(title, badge_text, card_class, result):
     st.markdown(
